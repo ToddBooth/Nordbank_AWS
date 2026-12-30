@@ -7,6 +7,18 @@ I built an AI operations desk for a fictional Nordic bank. In a live test, the s
 
 To try the service, choose **Open the AWS demo** in the design. Select **Log triage** and ask “What changed in the logs today?” Use fictional data only. **Rules & excerpts** works without model calls.
 
+## Cloud services and vendors
+
+**Amazon Web Services (AWS) · 7 services.** Five support the running demo and two handle packaging and deployment. The model, Amazon Nova Micro, runs through Amazon Bedrock.
+
+| Area | Count | AWS services |
+|---|---:|---|
+| API and AI inference | 2 | AWS Lambda, Amazon Bedrock |
+| Usage limits, permissions and logging | 3 | Amazon DynamoDB, AWS Identity and Access Management (IAM), Amazon CloudWatch Logs |
+| Packaging and deployment | 2 | Amazon S3, AWS CloudFormation |
+
+The Lambda Function URL is part of Lambda. The private S3 bucket stores deployment packages, while the demo reads its synthetic fleet from the package.
+
 ## What happens when Bedrock times out?
 
 I separated evidence processing from model generation so the service can still report an incident when generation fails.
