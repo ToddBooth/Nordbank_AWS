@@ -30,6 +30,10 @@ I separated evidence processing from model generation so the service can still r
 
 In a simulated timeout, two payments patterns pointed to the same change. The planner consolidated the evidence into one rollback proposal for `CHG-1045`, another for `CHG-1048` and a security ticket. All three required human approval.
 
+## How I tested the operator’s view
+
+In the local desk, each finding opens to show its evidence IDs, affected hosts and suggested next step. I tested a delayed reply while the operator changed the policy country. The desk discarded the old evidence and kept the new question. Reconnecting checks service availability without replaying the previous model request.
+
 ## What I fixed in the live demo
 
 The first log report omitted the summary and each finding’s next step. I expanded the nested schema and explicitly requested those fields. The live retest returned all six AI findings. I also restricted the public service-desk agent to policy search and made it withhold replies that cite material it never retrieved.
